@@ -1,0 +1,6 @@
+# Rust Specific
+/target
+Cargo.lock
+
+# Miscellaneous
+.idea
