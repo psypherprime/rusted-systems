@@ -3,10 +3,9 @@ name = "rusted-systems"
 version = "0.1.0"
 edition = "2024"
 
+[dependencies]
+clap = "4.6.10" 
+
 [dev-dependencies]
 assert_cmd = "2.2.2"
-clap = "4.6.10"
-
-[dependencies]
-clap = "4.6.10"
 predicates = "3.1.4"

@@ -1,5 +1,4 @@
 use clap::{ Arg, Command };
-use clap::parser::ValuesRef;
 
 fn main() {
     let matches = Command::new("echo")
@@ -21,7 +20,7 @@ fn main() {
         .get_matches();
 
     let text: Vec<String> = matches.get_many::<String>("text").unwrap_or_default().cloned().collect();
-    let omit_newline = matches.try_contains_id("omit_newline").unwrap();
+    let omit_newline = matches.contains_id("omit_newline");
 
     print!("{}{}", text.join(""),  if omit_newline { "\n" } else { "" });
 }
