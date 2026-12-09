@@ -30,12 +30,11 @@ fn main() -> ExitCode {
     let stdout = io::stdout();
     let mut handle = BufWriter::new(stdout.lock());
 
-    if let Err(err) = run(&mut handle, config) {
-        if err.kind() == io::ErrorKind::BrokenPipe {
+    if let Err(err) = run(&mut handle, config)
+        && err.kind() == io::ErrorKind::BrokenPipe {
             eprintln!("Broken pipe");
             return ExitCode::FAILURE;
         }
-    }
 
     ExitCode::SUCCESS
 }
